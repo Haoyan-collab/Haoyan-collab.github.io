@@ -10,9 +10,6 @@ const pdfHref = "/doc/Resume_Kilian.pdf"
     <Button href={pdfHref} download variant="primary">Download CV</Button>
     <Button href={pdfHref} variant="outline">Open PDF</Button>
   </div>
-  <p class="cv-help">
-    If the preview does not display, select Open PDF to view the full document.
-  </p>
   <iframe
     src={`${pdfHref}#view=FitH`}
     title="Kilian Shi — CV preview"
@@ -25,12 +22,6 @@ const pdfHref = "/doc/Resume_Kilian.pdf"
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
-  }
-
-  .cv-help {
-    margin-block: var(--space-xs);
-    color: var(--muted-foreground);
-    font-size: var(--step--1);
   }
 
   .cv-preview {
