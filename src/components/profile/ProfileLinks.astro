@@ -40,17 +40,6 @@ const processedLinks = getProcessedProfileLinks(links, keys)
               <Icon name={iconName} size={as === "icon" ? "1.5rem" : undefined} />
               <span class="sr-only" set:html={label} />
             </Button>
-            {key === "cv" && !isExternal && (
-              <Button
-                href={href}
-                download
-                variant="outline"
-                title="Download CV (PDF)"
-                class="profile-link"
-              >
-                Download CV
-              </Button>
-            )}
           </li>
         )
       })}
@@ -65,12 +54,6 @@ const processedLinks = getProcessedProfileLinks(links, keys)
     padding: 0;
     margin: 0;
     list-style: none;
-  }
-
-  .profile-links li {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
   }
 
   /* Header variant: ghost squares matching the other header controls, so the

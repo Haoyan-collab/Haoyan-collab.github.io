@@ -1,0 +1,45 @@
+---
+import CommonLayout from "@/layouts/CommonLayout.astro"
+import Button from "@/components/base/Button.astro"
+
+const pdfHref = "/doc/Resume_Kilian.pdf"
+---
+
+<CommonLayout title="CV" prose={false}>
+  <div class="cv-actions">
+    <Button href={pdfHref} download variant="primary">Download CV</Button>
+    <Button href={pdfHref} variant="outline">Open PDF</Button>
+  </div>
+  <p class="cv-help">
+    If the preview does not display, select Open PDF to view the full document.
+  </p>
+  <iframe
+    src={`${pdfHref}#view=FitH`}
+    title="Kilian Shi — CV preview"
+    class="cv-preview"
+  ></iframe>
+</CommonLayout>
+
+<style>
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .cv-help {
+    margin-block: var(--space-xs);
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+  }
+
+  .cv-preview {
+    display: block;
+    inline-size: 100%;
+    block-size: 75svh;
+    min-block-size: 30rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--muted);
+  }
+</style>

@@ -53,7 +53,7 @@ export const PROFILE: ProfileConfig = {
   location: "Carnegie Mellon University, Pittsburgh, PA",
   phone: "(408) 590-0658",
   links: {
-    cv: "/doc/Resume_Kilian.pdf",
+    cv: "/cv",
     github: "https://github.com/Haoyan-collab",
     linkedin: "https://www.linkedin.com/in/kilian-shi",
   },
