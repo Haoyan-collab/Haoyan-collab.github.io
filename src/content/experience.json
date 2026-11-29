@@ -6,7 +6,7 @@
     "org": "Xu Lab, Carnegie Mellon University",
     "startDate": "2026-09",
     "location": "Pittsburgh, PA",
-    "description": "Researching multi-agent systems, vision-language-action (VLA), and agent safety for autonomous laboratory automation. Exploring planning/execution separation with compiler-based validation and runtime enforcement."
+    "description": "Researching multi-agent systems and agent safety for laboratory automation."
   },
   {
     "id": "cmu-ms-2026",
@@ -16,7 +16,7 @@
     "startDate": "2026-08",
     "endDate": "2028-05",
     "location": "Pittsburgh, PA",
-    "description": "Focusing on Computer Systems and AI Toolchains. Dedicated to bridging system-level optimizations with AI to tackle scalable foundation model deployment and infrastructure challenges."
+    "description": "Focusing on computer systems, AI toolchains, and model deployment."
   },
   {
     "id": "ericsson-2025",
@@ -25,7 +25,7 @@
     "org": "Ericsson (China)",
     "startDate": "2025-09",
     "endDate": "2025-11",
-    "description": "Architected a production-ready Fusion-RAG search platform. Optimized system latency and improved retrieval accuracy by ~10% via automated LLM-as-a-Judge evaluation pipelines."
+    "description": "Developed a Fusion-RAG search platform and automated LLM evaluation pipelines."
   },
   {
     "id": "notre-dame-2025",
@@ -33,7 +33,7 @@
     "title": "Research Intern (ISURE) & Research Collaborator",
     "org": "University of Notre Dame",
     "startDate": "2025-07",
-    "description": "On-site ISURE internship through Sep. 2025, followed by ongoing remote collaboration with Prof. Danny Chen on medical image and video segmentation."
+    "description": "Medical image and video segmentation research with Prof. Danny Chen."
   },
   {
     "id": "cqu-beng-2022",
@@ -42,6 +42,6 @@
     "org": "Chongqing University",
     "startDate": "2022-09",
     "endDate": "2026-06",
-    "description": "Built a solid foundation in CS systems and algorithms. Independently engineered an intelligent diagnostic web application achieving 110 FPS real-time inference with optimized vision models."
+    "description": "Studied CS systems and algorithms; built a vision-based diagnostic web application."
   }
 ]
