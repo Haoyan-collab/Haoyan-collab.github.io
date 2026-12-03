@@ -4,7 +4,7 @@ import type { ProfileConfig } from "@/types"
 import Avatar from "@/components/base/Avatar.astro"
 import Badge from "@/components/base/Badge.astro"
 import Icon from "@/components/base/Icon.astro"
-import avatar from "@/assets/avatar.jpg"
+import avatar from "@/assets/selfie.jpg"
 
 import EmailLink from "./EmailLink.astro"
 import Pronunciation from "./Pronunciation.astro"
@@ -31,8 +31,10 @@ const aboutLinks = getProfileLinkPlacement("about")
       alt={profile.name}
       fallback={profile.name.charAt(0)}
       data-slot="profile-avatar"
-      width={180}
-      height={180}
+      width={512}
+      height={512}
+      fit="cover"
+      position="bottom"
       loading="eager"
       fetchpriority="high"
       class="profile-avatar"
@@ -120,6 +122,10 @@ const aboutLinks = getProfileLinkPlacement("about")
     inline-size: 7rem;
     block-size: 7rem;
     align-self: center;
+  }
+
+  .profile-avatar :global(img) {
+    transform: scale(1.12) translateX(5%);
   }
 
   .profile-content {
