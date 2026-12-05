@@ -1,4 +1,36 @@
 /* Activated only by the development color tuner. */
+:root[data-color-study] {
+  --study-edge-violet: light-dark(
+    color-mix(in srgb, var(--accent) 1%, transparent),
+    color-mix(in srgb, var(--accent) 9%, transparent)
+  );
+  --study-edge-blue: light-dark(
+    color-mix(in srgb, var(--primary) 1%, transparent),
+    color-mix(in srgb, var(--primary) 7%, transparent)
+  );
+}
+
+/* Full viewport paint stays behind the content and never captures input. */
+:root[data-color-study] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 45rem 34rem at calc(50% - 30rem) 5rem,
+      var(--study-edge-violet),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 48rem 38rem at calc(50% + 32rem) 28rem,
+      var(--study-edge-blue),
+      transparent 75%
+    );
+  background-color: var(--background);
+}
+
 :root[data-color-study] #profile {
   background: radial-gradient(
     ellipse at 50% 0%,
@@ -16,8 +48,7 @@
 }
 
 :root[data-color-study] .profile-avatar {
-  outline: 1px solid var(--study-avatar-border);
-  outline-offset: 5px;
+  outline: none;
 }
 
 :root[data-color-study] .profile-header {
@@ -35,4 +66,132 @@
 
 :root[data-color-study] .section-block section-heading h2 {
   color: var(--study-heading);
+}
+
+@media (width < 40rem) {
+  :root[data-color-study] body::before {
+    background-image:
+      radial-gradient(
+        ellipse 24rem 28rem at 0% 0%,
+        var(--study-edge-violet),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 24rem 32rem at 100% 70%,
+        var(--study-edge-blue),
+        transparent 75%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-color-study] body::before {
+    background-repeat: no-repeat;
+    background-size: calc(100% + 2rem) calc(100% + 2rem);
+    animation: study-edge-drift 32s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes study-edge-drift {
+  from {
+    background-position:
+      left top,
+      right bottom;
+  }
+
+  to {
+    background-position:
+      right bottom,
+      left top;
+  }
+}
+
+/* Each preset uses its own light and dark ink strength over the page base. */
+:root[data-color-study="aurora-flow"],
+:root[data-color-study="tidal-glow"] {
+  --motion-violet: light-dark(
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    color-mix(in srgb, var(--accent) 16%, transparent)
+  );
+  --motion-blue: light-dark(
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    color-mix(in srgb, var(--primary) 15%, transparent)
+  );
+  --motion-radius: clamp(17rem, 55vw, 46rem);
+}
+
+:root[data-color-study="aurora-flow"] body::before {
+  background-image:
+    radial-gradient(
+      ellipse var(--motion-radius) 22rem at 13% 25%,
+      var(--motion-violet),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse var(--motion-radius) 26rem at 83% 65%,
+      var(--motion-blue),
+      transparent 85%
+    );
+  background-size: 100% 100%;
+}
+
+:root[data-color-study="tidal-glow"] body::before {
+  background-image: radial-gradient(
+    ellipse var(--motion-radius) 30rem at 12% 46%,
+    var(--motion-blue),
+    transparent 88%
+  );
+}
+
+:root[data-color-study="tidal-glow"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    ellipse var(--motion-radius) 32rem at 88% 60%,
+    var(--motion-violet),
+    transparent 88%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-color-study="aurora-flow"] body::before {
+    background-size: 128% 120%;
+    animation: study-aurora 14s ease-in-out infinite alternate;
+  }
+
+  :root[data-color-study="tidal-glow"] body::before,
+  :root[data-color-study="tidal-glow"] body::after {
+    animation: study-tide 8s ease-in-out infinite alternate;
+  }
+
+  :root[data-color-study="tidal-glow"] body::after {
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes study-aurora {
+  from {
+    background-position:
+      left top,
+      right bottom;
+  }
+
+  to {
+    background-position:
+      right bottom,
+      left top;
+  }
+}
+
+@keyframes study-tide {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

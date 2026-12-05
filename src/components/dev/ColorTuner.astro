@@ -29,6 +29,30 @@ const TOKENS = [
       Preset
       <select data-tuner-preset>
         <option value="default">Current (color.css)</option>
+        <optgroup label="Animated backgrounds">
+          <option value="aurora-flow">
+            Aurora Flow · drifting blue and violet
+          </option>
+          <option value="tidal-glow">
+            Tidal Glow · alternating side lights
+          </option>
+          <option value="silk-sweep">Silk Sweep · soft diagonal sweep</option>
+        </optgroup>
+        <optgroup label="Dark: violet / black / blue">
+          <option value="midnight-halo">
+            Midnight Drift · deep blue-black + violet
+          </option>
+          <option value="obsidian-violet">
+            Obsidian Violet · black + cool violet
+          </option>
+          <option value="abyss-blue">
+            Abyss Blue · deep navy + steel blue
+          </option>
+          <option value="carbon-blue">
+            Carbon Blue · charcoal + electric blue
+          </option>
+          <option value="dusk-blue">Dusk Blue · muted blue-gray</option>
+        </optgroup>
         <optgroup label="Black + violet studies">
           <option value="quiet-violet">Quiet Violet · subtle accents</option>
           <option value="violet-editorial">
@@ -38,17 +62,10 @@ const TOKENS = [
             Violet Halo · soft violet atmosphere
           </option>
         </optgroup>
-        <option value="original">Original theme default</option>
-        <option value="ocean">Ocean · navy + teal</option>
-        <option value="paper">Paper · warm ivory + amber</option>
-        <option value="forest">Forest · sage + green</option>
         <option value="mono">Mono · neutral + indigo</option>
-        <option value="terminal">Terminal · old-site cyan + violet</option>
-        <optgroup label="Round 2 · cool &amp; minimal">
+        <optgroup label="More black / blue / violet">
           <option value="slate">Slate · blue-gray + sky</option>
           <option value="ink">Ink · pure neutral + electric blue</option>
-          <option value="graphite">Graphite · neutral + teal</option>
-          <option value="midnight">Midnight · indigo + teal</option>
           <option value="arctic">Arctic · frost blue + soft violet</option>
           <option value="lavender">Lavender · refined default</option>
         </optgroup>
@@ -198,6 +215,7 @@ const TOKENS = [
 
 <script>
   import studyCSS from "./color-studies.css?raw"
+  import silkCSS from "@/styles/silk-sweep.css?raw"
   type Scheme = "light" | "dark"
   type TokenOverride = Partial<Record<Scheme, string>> & {
     /** Explicit alpha per scheme; falls back to the stylesheet's alpha. */
@@ -207,64 +225,6 @@ const TOKENS = [
 
   /** Each token as [light, dark]; every preset sets all tokens, fully opaque. */
   const PRESETS: Record<string, Record<string, [string, string]>> = {
-    original: {
-      background: [
-        "oklch(0.9578 0.0058 264.53)",
-        "oklch(0.2007 0.0199 284.46)",
-      ],
-      foreground: [
-        "oklch(0.4363 0.0428 281.03)",
-        "oklch(0.8708 0.0481 273.67)",
-      ],
-      primary: ["oklch(0.7789 0.1553 140.9)", "oklch(0.7789 0.1553 140.9)"],
-      "primary-foreground": ["oklch(0.205 0 0)", "oklch(0.205 0 0)"],
-      accent: ["oklch(0.6182 0.1121 292.61)", "oklch(0.797 0.1121 292.61)"],
-      "accent-foreground": ["oklch(0.9578 0.0058 264.53)", "oklch(0.145 0 0)"],
-      muted: ["oklch(0.92 0.002 264.53)", "oklch(0.269 0 0)"],
-      "muted-foreground": ["oklch(0.556 0 0)", "oklch(0.708 0 0)"],
-      border: ["oklch(0.9 0 0)", "oklch(1 0 0 / 20%)"],
-      ring: ["oklch(0.708 0 0)", "oklch(0.556 0 0)"],
-      destructive: ["oklch(0.55 0.216 19.8)", "oklch(0.737 0.125 11.2)"],
-    },
-    ocean: {
-      background: ["#f7f9fc", "#0d1520"],
-      foreground: ["#1f2a37", "#d6e2ee"],
-      primary: ["#0f766e", "#2dd4bf"],
-      "primary-foreground": ["#ffffff", "#062e2a"],
-      accent: ["#2563eb", "#60a5fa"],
-      "accent-foreground": ["#ffffff", "#0b1a33"],
-      muted: ["#e8edf3", "#1a2533"],
-      "muted-foreground": ["#5b6b7c", "#8fa1b3"],
-      border: ["#d5dde6", "#263445"],
-      ring: ["#94a3b8", "#475569"],
-      destructive: ["#dc2626", "#f87171"],
-    },
-    paper: {
-      background: ["#faf7f2", "#1c1917"],
-      foreground: ["#292524", "#e7e5e4"],
-      primary: ["#b45309", "#f59e0b"],
-      "primary-foreground": ["#ffffff", "#1c1917"],
-      accent: ["#9f1239", "#fb7185"],
-      "accent-foreground": ["#ffffff", "#1c1917"],
-      muted: ["#f0ebe3", "#292524"],
-      "muted-foreground": ["#78716c", "#a8a29e"],
-      border: ["#e7e0d5", "#3a3430"],
-      ring: ["#a8a29e", "#57534e"],
-      destructive: ["#b91c1c", "#f87171"],
-    },
-    forest: {
-      background: ["#f6f8f5", "#111814"],
-      foreground: ["#1e2a22", "#d8e4dc"],
-      primary: ["#15803d", "#4ade80"],
-      "primary-foreground": ["#ffffff", "#052e16"],
-      accent: ["#0e7490", "#67e8f9"],
-      "accent-foreground": ["#ffffff", "#083344"],
-      muted: ["#e6ede7", "#1b2620"],
-      "muted-foreground": ["#5f6f64", "#8ea397"],
-      border: ["#d6e0d8", "#2a3830"],
-      ring: ["#9ca3af", "#4b5563"],
-      destructive: ["#dc2626", "#f87171"],
-    },
     mono: {
       background: ["#ffffff", "#0a0a0a"],
       foreground: ["#171717", "#ededed"],
@@ -277,19 +237,6 @@ const TOKENS = [
       border: ["#e4e4e7", "#27272a"],
       ring: ["#a1a1aa", "#52525b"],
       destructive: ["#dc2626", "#f87171"],
-    },
-    terminal: {
-      background: ["#f5fbf7", "#0b0f0c"],
-      foreground: ["#1a2e22", "#c8e6d0"],
-      primary: ["#059669", "#64ffda"],
-      "primary-foreground": ["#ffffff", "#04241c"],
-      accent: ["#7c3aed", "#b388ff"],
-      "accent-foreground": ["#ffffff", "#1a0b33"],
-      muted: ["#e5f2ea", "#141a16"],
-      "muted-foreground": ["#557063", "#7f9a8a"],
-      border: ["#cfe3d6", "#1f2b24"],
-      ring: ["#86a896", "#3b5245"],
-      destructive: ["#dc2626", "#ff6b6b"],
     },
     slate: {
       background: ["#f8fafc", "#0b1120"],
@@ -317,32 +264,6 @@ const TOKENS = [
       ring: ["#a1a1aa", "#52525b"],
       destructive: ["#dc2626", "#f87171"],
     },
-    graphite: {
-      background: ["#fafafa", "#111111"],
-      foreground: ["#1c1c1c", "#e6e6e6"],
-      primary: ["#0f766e", "#2dd4bf"],
-      "primary-foreground": ["#ffffff", "#042f2e"],
-      accent: ["#0f766e", "#5eead4"],
-      "accent-foreground": ["#ffffff", "#111111"],
-      muted: ["#f2f2f2", "#1c1c1c"],
-      "muted-foreground": ["#6b6b6b", "#a3a3a3"],
-      border: ["#e5e5e5", "#2a2a2a"],
-      ring: ["#a3a3a3", "#525252"],
-      destructive: ["#dc2626", "#f87171"],
-    },
-    midnight: {
-      background: ["#f5f7fb", "#0f1222"],
-      foreground: ["#1e2140", "#d9dcf2"],
-      primary: ["#4338ca", "#818cf8"],
-      "primary-foreground": ["#ffffff", "#11133a"],
-      accent: ["#0d9488", "#5eead4"],
-      "accent-foreground": ["#ffffff", "#042f2e"],
-      muted: ["#e9ecf5", "#1a1e35"],
-      "muted-foreground": ["#5d6385", "#9097b8"],
-      border: ["#dde1ee", "#262b47"],
-      ring: ["#a3a8c3", "#4a5075"],
-      destructive: ["#dc2626", "#f87171"],
-    },
     arctic: {
       background: ["#f4f6f9", "#1b1f27"],
       foreground: ["#2b3242", "#dfe4ec"],
@@ -359,8 +280,8 @@ const TOKENS = [
     lavender: {
       background: ["#f5f5fa", "#16161f"],
       foreground: ["#34334d", "#dcdcf0"],
-      primary: ["#10b981", "#34d399"],
-      "primary-foreground": ["#ffffff", "#052e1f"],
+      primary: ["#6556b0", "#a99cf2"],
+      "primary-foreground": ["#ffffff", "#16161f"],
       accent: ["#7c6fd6", "#a99cf2"],
       "accent-foreground": ["#ffffff", "#16161f"],
       muted: ["#ebebf3", "#22222e"],
@@ -372,12 +293,28 @@ const TOKENS = [
   }
 
   const STUDIES: Record<string, string> = {
+    "aurora-flow":
+      "Two soft color fields drift in opposite directions. Dark: ink navy and violet. Light: cool porcelain with periwinkle and ice blue.",
+    "tidal-glow":
+      "Blue and violet light slowly trade places in intensity. Dark: charcoal navy. Light: misty blue-gray.",
+    "silk-sweep":
+      "A soft diagonal band of light crosses the page and fades at the edges. Dark: deep indigo. Light: pearl with a cool lavender tint.",
+    "midnight-halo":
+      "Deep blue-black with cool violet details and slowly drifting blue-violet light at the edges.",
+    "obsidian-violet":
+      "Blue-black with crisp cool-violet accents, neutral white headings and subtle edge lighting.",
+    "abyss-blue":
+      "Deep navy with steel-blue accents, neutral white headings and subtle edge lighting.",
+    "carbon-blue":
+      "Charcoal black with precise electric-blue accents, clean borders and subtle edge lighting.",
+    "dusk-blue":
+      "A blue-gray canvas with desaturated sky accents and a subtle profile wash. Light mode uses cool mist instead of pure white.",
     "quiet-violet":
       "Closest to Mono: black canvas, white name, lavender tagline and header icons. A fine violet divider adds color on touchscreens without relying on hover.",
     "violet-editorial":
       "A clearer violet identity: lavender name and section headings, with neutral body text and a black canvas. No background glow.",
     "violet-halo":
-      "A soft violet halo behind the profile and a fine avatar ring. The page stays nearly black, with restrained lavender headings.",
+      "A soft violet wash behind the profile. The page stays nearly black, with restrained lavender headings.",
   }
 
   const violetBase = {
@@ -418,6 +355,146 @@ const TOKENS = [
     "study-line": ["#e1d5ef", "#382943"],
     "study-wash": ["#ede5f780", "#58357933"],
     "study-avatar-border": ["#c4a9e0", "#755592"],
+  }
+
+  // Complete palettes include profile tokens so switching never leaves violet behind.
+  PRESETS["dusk-blue"] = {
+    background: ["#f3f6f8", "#1b2530"],
+    foreground: ["#283440", "#e1e8ee"],
+    primary: ["#466b89", "#9fbcd1"],
+    "primary-foreground": ["#ffffff", "#1b2530"],
+    accent: ["#466b89", "#b3cbdc"],
+    "accent-foreground": ["#ffffff", "#1b2530"],
+    muted: ["#e6edf2", "#263442"],
+    "muted-foreground": ["#5f7180", "#a4b4c2"],
+    border: ["#d2dee6", "#3b4d5d"],
+    ring: ["#466b89", "#9fbcd1"],
+    destructive: ["#b93846", "#ed99a2"],
+    "study-name": ["#304e65", "#d1e0eb"],
+    "study-heading": ["#466b89", "#b3cbdc"],
+    "study-tagline": ["#466b89", "#9fbcd1"],
+    "study-icon": ["#5f7180", "#9fbcd1"],
+    "study-line": ["#d2dee6", "#3b4d5d"],
+    "study-wash": ["#9fbcd126", "#9fbcd10d"],
+    "study-avatar-border": ["#9fb6c7", "#607c92"],
+  }
+
+  PRESETS["obsidian-violet"] = {
+    background: ["#f5f5fa", "#13121e"],
+    foreground: ["#242332", "#e7e8f0"],
+    primary: ["#5845b5", "#a294f0"],
+    "primary-foreground": ["#ffffff", "#13121e"],
+    accent: ["#5845b5", "#a294f0"],
+    "accent-foreground": ["#ffffff", "#13121e"],
+    muted: ["#ececf5", "#1f1d30"],
+    "muted-foreground": ["#65657b", "#a5a5bc"],
+    border: ["#d9d9e9", "#353149"],
+    ring: ["#5845b5", "#a294f0"],
+    destructive: ["#b93846", "#ed99a2"],
+    "study-name": ["#242332", "#e7e8f0"],
+    "study-heading": ["#242332", "#e7e8f0"],
+    "study-tagline": ["#5845b5", "#a294f0"],
+    "study-icon": ["#5845b5", "#a294f0"],
+    "study-line": ["#d9d9e9", "#353149"],
+    "study-wash": ["transparent", "transparent"],
+    "study-avatar-border": ["#d9d9e9", "#353149"],
+  }
+
+  PRESETS["abyss-blue"] = {
+    background: ["#f3f6fa", "#101b2b"],
+    foreground: ["#233247", "#e4ebf4"],
+    primary: ["#315f99", "#80a8df"],
+    "primary-foreground": ["#ffffff", "#101b2b"],
+    accent: ["#315f99", "#80a8df"],
+    "accent-foreground": ["#ffffff", "#101b2b"],
+    muted: ["#e6edf6", "#19283d"],
+    "muted-foreground": ["#5d6e85", "#9eafc6"],
+    border: ["#d2ddeb", "#2d405a"],
+    ring: ["#315f99", "#80a8df"],
+    destructive: ["#b93846", "#ed99a2"],
+    "study-name": ["#233247", "#e4ebf4"],
+    "study-heading": ["#233247", "#e4ebf4"],
+    "study-tagline": ["#315f99", "#80a8df"],
+    "study-icon": ["#315f99", "#80a8df"],
+    "study-line": ["#d2ddeb", "#2d405a"],
+    "study-wash": ["transparent", "transparent"],
+    "study-avatar-border": ["#d2ddeb", "#2d405a"],
+  }
+
+  PRESETS["carbon-blue"] = {
+    background: ["#f5f6f8", "#17191f"],
+    foreground: ["#252b36", "#e9ecf2"],
+    primary: ["#275bc7", "#82a7ff"],
+    "primary-foreground": ["#ffffff", "#17191f"],
+    accent: ["#275bc7", "#82a7ff"],
+    "accent-foreground": ["#ffffff", "#17191f"],
+    muted: ["#e9edf4", "#222630"],
+    "muted-foreground": ["#626d80", "#a6afc0"],
+    border: ["#d6dce7", "#343e50"],
+    ring: ["#275bc7", "#82a7ff"],
+    destructive: ["#b93846", "#ed99a2"],
+    "study-name": ["#252b36", "#e9ecf2"],
+    "study-heading": ["#252b36", "#e9ecf2"],
+    "study-tagline": ["#275bc7", "#82a7ff"],
+    "study-icon": ["#275bc7", "#82a7ff"],
+    "study-line": ["#d6dce7", "#343e50"],
+    "study-wash": ["transparent", "transparent"],
+    "study-avatar-border": ["#d6dce7", "#343e50"],
+  }
+
+  PRESETS["midnight-halo"] = {
+    ...PRESETS["obsidian-violet"],
+    background: ["#f5f6fa", "#0b0e18"],
+    foreground: ["#262b3b", "#e6e9f0"],
+    primary: ["#3e63aa", "#7595d4"],
+    "primary-foreground": ["#ffffff", "#0b0e18"],
+    accent: ["#6252b5", "#9c8de1"],
+    "accent-foreground": ["#ffffff", "#0b0e18"],
+    muted: ["#e9ecf4", "#151a29"],
+    "muted-foreground": ["#636d80", "#a4aec2"],
+    border: ["#d7ddeb", "#293147"],
+    ring: ["#6252b5", "#9c8de1"],
+    "study-name": ["#262b3b", "#e6e9f0"],
+    "study-heading": ["#262b3b", "#e6e9f0"],
+    "study-tagline": ["#6252b5", "#9c8de1"],
+    "study-icon": ["#6252b5", "#9c8de1"],
+    "study-line": ["#d7ddeb", "#293147"],
+    "study-avatar-border": ["transparent", "transparent"],
+  }
+
+  PRESETS["aurora-flow"] = {
+    ...PRESETS["midnight-halo"],
+    background: ["#f5f7fc", "#0a0e19"],
+    foreground: ["#253047", "#e6ebf5"],
+    primary: ["#34569b", "#80a9ef"],
+    "primary-foreground": ["#ffffff", "#0a0e19"],
+    accent: ["#5742a7", "#b2a0ef"],
+    "accent-foreground": ["#ffffff", "#0a0e19"],
+    muted: ["#e8edf8", "#141d31"],
+    "muted-foreground": ["#505c73", "#a7b2c9"],
+    border: ["#d4ddef", "#293751"],
+    ring: ["#5742a7", "#b2a0ef"],
+    "study-name": ["#253047", "#e6ebf5"],
+    "study-heading": ["#253047", "#e6ebf5"],
+    "study-tagline": ["#5742a7", "#b2a0ef"],
+    "study-icon": ["#5742a7", "#b2a0ef"],
+    "study-line": ["#d4ddef", "#293751"],
+  }
+  PRESETS["tidal-glow"] = {
+    ...PRESETS["aurora-flow"],
+    background: ["#edf3fa", "#0b121e"],
+    foreground: ["#263347", "#e3ebf6"],
+    muted: ["#e0e9f5", "#151f30"],
+    "study-name": ["#263347", "#e3ebf6"],
+    "study-heading": ["#263347", "#e3ebf6"],
+  }
+  PRESETS["silk-sweep"] = {
+    ...PRESETS["aurora-flow"],
+    background: ["#f7f5fc", "#0e1020"],
+    foreground: ["#2b2b46", "#e9e8f5"],
+    muted: ["#eeebf8", "#1b1d32"],
+    "study-name": ["#2b2b46", "#e9e8f5"],
+    "study-heading": ["#2b2b46", "#e9e8f5"],
   }
 
   const STORAGE_KEY = "color-tuner"
@@ -531,7 +608,19 @@ const TOKENS = [
 
   function applyStudy() {
     const name = localStorage.getItem(`${STORAGE_KEY}-preset`) ?? "default"
-    root.toggleAttribute("data-color-study", name in STUDIES)
+    if (Object.hasOwn(STUDIES, name)) {
+      root.setAttribute("data-color-study", name)
+    } else {
+      root.removeAttribute("data-color-study")
+    }
+  }
+
+  const savedPreset = localStorage.getItem(`${STORAGE_KEY}-preset`)
+  if (savedPreset && savedPreset !== "default" && !PRESETS[savedPreset]) {
+    const replacement =
+      savedPreset === "mist-plum" ? "obsidian-violet" : "default"
+    localStorage.setItem(`${STORAGE_KEY}-preset`, replacement)
+    saveOverrides(presetOverrides(replacement))
   }
 
   // Share a study URL with another device; its own light/dark preference stays intact.
@@ -623,8 +712,14 @@ const TOKENS = [
         const exportCSS =
           `:root {\n${css}\n}` +
           (presetSelect.value in STUDIES
-            ? `\n\n${studyCSS.replaceAll(":root[data-color-study]", ":root")}`
-            : "")
+            ? `\n\n${studyCSS
+                .replaceAll(
+                  `:root[data-color-study="${presetSelect.value}"]`,
+                  ":root",
+                )
+                .replaceAll(":root[data-color-study]", ":root")}`
+            : "") +
+          (presetSelect.value === "silk-sweep" ? `\n\n${silkCSS}` : "")
         try {
           await navigator.clipboard.writeText(exportCSS)
         } catch {

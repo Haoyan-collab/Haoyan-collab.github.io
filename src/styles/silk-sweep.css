@@ -1,0 +1,44 @@
+html:root:is(:not([data-color-study]), [data-color-study="silk-sweep"])
+  body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --motion-blue: light-dark(
+    color-mix(in srgb, var(--primary) 13%, transparent),
+    color-mix(in srgb, var(--primary) 15%, transparent)
+  );
+  --motion-violet: light-dark(
+    color-mix(in srgb, var(--accent) 15%, transparent),
+    color-mix(in srgb, var(--accent) 16%, transparent)
+  );
+  background-image: linear-gradient(
+    127deg,
+    transparent 33%,
+    var(--motion-blue) 46%,
+    var(--motion-violet) 52%,
+    transparent 65%
+  );
+  background-color: var(--background);
+  background-repeat: no-repeat;
+  background-size: 155% 100%;
+  background-position: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:root:is(:not([data-color-study]), [data-color-study="silk-sweep"])
+    body::before {
+    animation: study-sweep 16s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes study-sweep {
+  from {
+    background-position: left center;
+  }
+
+  to {
+    background-position: right center;
+  }
+}
