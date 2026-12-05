@@ -206,11 +206,11 @@ html:root:is(:not([data-color-study]), [data-color-study="silk-sweep"])
   z-index: -1;
   pointer-events: none;
   --silk-blue: light-dark(
-    color-mix(in srgb, var(--primary) 13%, transparent),
+    color-mix(in srgb, var(--primary) 19%, transparent),
     color-mix(in srgb, var(--primary) 15%, transparent)
   );
   --silk-violet: light-dark(
-    color-mix(in srgb, var(--accent) 15%, transparent),
+    color-mix(in srgb, var(--accent) 20%, transparent),
     color-mix(in srgb, var(--accent) 16%, transparent)
   );
   background-image: linear-gradient(
